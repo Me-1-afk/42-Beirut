@@ -1,17 +1,17 @@
 def secure_archive(path: str, mode: str = "r", content: str = "") -> tuple[bool, str]:
     if mode not in ("r", "w"):
-        return False, "Unknown archive action"
+        return (False, "Unknown archive action")
     try:
         with open(path, mode) as file:
             if mode == "r":
                 return (True, file.read())
-            elif mode == "w":
+            else:
                 file.write(content)
                 return (True, "Content successfully written to file")
     except OSError as error:
-        return False, str(error)
+        return (False, str(error))
     
-def ft_vault_security():
+def ft_vault_security() -> None:
     print("=== Cyber Archives Security ===")
     print()
     print("Using 'secure_archive' to read from a nonexistent file:")
