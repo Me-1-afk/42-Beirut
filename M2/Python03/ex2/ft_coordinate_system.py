@@ -11,33 +11,33 @@ def get_player_pos() -> tuple[float, float, float]:
             continue
         
         try:
-            x, y, z = input_str.split(",")
+            xt, yt, zt = input_str.split(",")
         except:
             print("Invalid syntax")
             continue
 
         try:
-            x = float(x)
+            x = float(xt)
         except ValueError as e:
-            print(f"Error on parameter '{x}': {e}")
+            print(f"Error on parameter '{xt}': {e}")
             continue
 
         try:
-            y = float(y)
+            y = float(yt)
         except ValueError as e:
-            print(f"Error on parameter '{y}': {e}")
+            print(f"Error on parameter '{yt}': {e}")
             continue
 
         try:
-            z = float(z)
+            z = float(zt)
         except ValueError as e:
-            print(f"Error on parameter '{z}': {e}")
+            print(f"Error on parameter '{zt}': {e}")
             continue
 
         return (x, y, z)
 
     
-def ft_coordinate_system():
+def ft_coordinate_system() -> None:
     print("=== Game Coordinate System ===")
     print("Get a first set of cooedinates")
     coordinates = get_player_pos()

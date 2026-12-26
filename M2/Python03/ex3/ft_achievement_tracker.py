@@ -25,7 +25,7 @@ def gen_player_achievements() -> set[str]:
     return set(selected_achievements)
 
     
-def ft_achievement_tracker():
+def ft_achievement_tracker() -> None:
     print("=== Achievement Tracker System ===\n")
 
     alice = gen_player_achievements()
