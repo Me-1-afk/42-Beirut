@@ -211,7 +211,7 @@ class JSONExporter(ExportPlugin):
         print("{" + ", ".join(items) + "}")
 
 
-def main() -> None:
+def data_pipeline() -> None:
     print("=== Code Nexus - Data Pipeline ===")
     print()
     print("Initialize Data Stream...")
@@ -277,4 +277,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    data_pipeline()
