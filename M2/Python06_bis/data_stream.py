@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
+
 class DataProcessor(ABC):
     def __init__(self, name: str) -> None:
         self._name = name
@@ -34,7 +35,6 @@ class DataProcessor(ABC):
                 self._rank += 1
         else:
             raise Exception("Unknownerror")
-
 
     def output(self) -> tuple[int, str]:
         if not self._data:
@@ -98,7 +98,7 @@ class TextProcessor(DataProcessor):
                     self._data.append((self._rank, i))
                     self._rank += 1
                 else:
-                    continue 
+                    continue
         elif self.validate(data):
             self._data.append((self._rank, data))
             self._rank += 1
@@ -144,7 +144,7 @@ class LogProcessor(DataProcessor):
                 else:
                     continue
         elif self.validate(data):
-            m = data["log_level"] + ": " + data["log_message"] 
+            m = data["log_level"] + ": " + data["log_message"]
             self._data.append((self._rank, m))
             self._rank += 1
         else:
@@ -167,15 +167,16 @@ class DataStream(ABC):
                     flag = True
                     break
             if not flag:
-                print(f"DataStream error - Can't process element in stream: {i}")
-
+                print("DataStream error - Can't "
+                      f"process element in stream: {i}")
 
     def print_processors_stats(self) -> None:
         if not self._processors:
             print("No processor found, no data")
             return
         for i in self._processors:
-            print(f"{i.get_name()}: total {i.get_processed()} items processed, remaining {i.get_remaining()} on processor")
+            print(f"{i.get_name()}: total {i.get_processed()} items "
+                  f"processed, remaining {i.get_remaining()} on processor")
 
 
 def data_stream() -> None:
@@ -230,7 +231,6 @@ def data_stream() -> None:
     log_processor.output()
     print("== DataStream statistics ==")
     data_stream.print_processors_stats()
-
 
 
 if __name__ == "__main__":
