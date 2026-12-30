@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from ex3 import FlameFactory, CreatureFactory, TransformFactory
 from ex3.creature import Creature
 from ex4 import (
