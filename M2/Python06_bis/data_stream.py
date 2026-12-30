@@ -31,8 +31,8 @@ class DataProcessor(ABC):
                 else:
                     continue
         elif self.validate(data):
-                self._data.append((self._rank, str(data)))
-                self._rank += 1
+            self._data.append((self._rank, str(data)))
+            self._rank += 1
         else:
             raise Exception("Unknownerror")
 
@@ -69,8 +69,8 @@ class NumericProcessor(DataProcessor):
                 else:
                     continue
         elif self.validate(data):
-                self._data.append((self._rank, str(data)))
-                self._rank += 1
+            self._data.append((self._rank, str(data)))
+            self._rank += 1
         else:
             raise Exception("Improper numeric data")
 
@@ -122,17 +122,17 @@ class LogProcessor(DataProcessor):
         return True
 
     def validate(self, data: Any) -> bool:
-            if isinstance(data, dict):
-                return self._validate_log(data)
-            elif isinstance(data, list):
-                for i in data:
-                    if not isinstance(i, dict):
-                        return False
-                    if not self._validate_log(i):
-                        return False
-                return True
-            else:
-                return False
+        if isinstance(data, dict):
+            return self._validate_log(data)
+        elif isinstance(data, list):
+            for i in data:
+                if not isinstance(i, dict):
+                    return False
+                if not self._validate_log(i):
+                    return False
+            return True
+        else:
+            return False
 
     def ingest(self, data: Any) -> None:
         if isinstance(data, list):

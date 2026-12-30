@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
+
 class DataProcessor(ABC):
     def __init__(self) -> None:
         self._data: list[tuple[int, str]] = []
@@ -20,11 +21,10 @@ class DataProcessor(ABC):
                 else:
                     continue
         elif self.validate(data):
-                self._data.append((self._rank, str(data)))
-                self._rank += 1
+            self._data.append((self._rank, str(data)))
+            self._rank += 1
         else:
             raise Exception("Unknownerror")
-
 
     def output(self) -> tuple[int, str]:
         if not self._data:
@@ -55,8 +55,8 @@ class NumericProcessor(DataProcessor):
                 else:
                     continue
         elif self.validate(data):
-                self._data.append((self._rank, str(data)))
-                self._rank += 1
+            self._data.append((self._rank, str(data)))
+            self._rank += 1
         else:
             raise Exception("Improper numeric data")
 
@@ -80,7 +80,7 @@ class TextProcessor(DataProcessor):
                     self._data.append((self._rank, i))
                     self._rank += 1
                 else:
-                    continue 
+                    continue
         elif self.validate(data):
             self._data.append((self._rank, data))
             self._rank += 1
@@ -100,17 +100,17 @@ class LogProcessor(DataProcessor):
         return True
 
     def validate(self, data: Any) -> bool:
-            if isinstance(data, dict):
-                return self._validate_log(data)
-            elif isinstance(data, list):
-                for i in data:
-                    if not isinstance(i, dict):
-                        return False
-                    if not self._validate_log(i):
-                        return False
-                return True
-            else:
-                return False
+        if isinstance(data, dict):
+            return self._validate_log(data)
+        elif isinstance(data, list):
+            for i in data:
+                if not isinstance(i, dict):
+                    return False
+                if not self._validate_log(i):
+                    return False
+            return True
+        else:
+            return False
 
     def ingest(self, data: Any) -> None:
         if isinstance(data, list):
@@ -122,7 +122,7 @@ class LogProcessor(DataProcessor):
                 else:
                     continue
         elif self.validate(data):
-            m = data["log_level"] + ": " + data["log_message"] 
+            m = data["log_level"] + ": " + data["log_message"]
             self._data.append((self._rank, m))
             self._rank += 1
         else:
@@ -158,7 +158,7 @@ def data_processor() -> None:
 
     print("\nTesting Text Processor...")
     print(f" Trying to validate input '42': {text.validate(42)}")
-    print(f" Processing data: ['Hello', 'Nexus', 'World']")
+    print(" Processing data: ['Hello', 'Nexus', 'World']")
     try:
         text.ingest(['Hello', 'Nexus', 'World'])
     except Exception as error:
